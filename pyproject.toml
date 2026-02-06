@@ -1,0 +1,26 @@
+[project]
+name = "iflow-mcp_vdlaptrinh-mcp-history"
+version = "0.1.0"
+description = "MCP skill for retrieving 'Ngày này năm xưa' (historical events) from lichngaytot.com"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "python-dotenv>=1.0.0",
+    "websockets>=11.0.3",
+    "mcp>=1.8.1",
+    "pydantic>=2.11.4",
+    "mcp-proxy>=0.8.2",
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.14.2",
+]
+
+[project.scripts]
+mcp-history = "server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+include = ["server.py", "history_tool.py"]
